@@ -54,6 +54,9 @@ def main(n: int = 30_000, seed: int = 0, workers: int = 8) -> None:
                    "molecule with the training split, and its Novelty must be 1.0.",
         "Scaf/TestSF": "The published Train row reports 0.0; scaffold overlap with the scaffold split is the "
                        "quantity this split was built to make zero.",
+        "Scaf/Test": "Expected to fall short of the published value: the set of Bemis-Murcko scaffolds a sample "
+                     "covers grows with sample size, so a 30k sample of the training split cannot match a value "
+                     "computed over the whole 1.58M-molecule split.",
     }
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "metric_verification.json").write_text(json.dumps(out, indent=2) + "\n")

@@ -1,0 +1,141 @@
+{
+  "n": 30000,
+  "seed": 0,
+  "published_train_row": {
+    "valid": 1.0,
+    "unique@1000": 1.0,
+    "unique@10000": 1.0,
+    "FCD/Test": 0.008,
+    "FCD/TestSF": 0.4755,
+    "SNN/Test": 0.6419,
+    "SNN/TestSF": 0.5859,
+    "Frag/Test": 1.0,
+    "Frag/TestSF": 0.9986,
+    "Scaf/Test": 0.9907,
+    "Scaf/TestSF": 0.0,
+    "IntDiv": 0.8567,
+    "IntDiv2": 0.8508,
+    "Filters": 1.0,
+    "Novelty": 1.0
+  },
+  "tolerance_for_robust_metrics": 0.01,
+  "train30k": {
+    "valid": 1.0,
+    "unique@1000": 1.0,
+    "unique@10000": 1.0,
+    "FCD/Test": 0.04833292388400423,
+    "SNN/Test": 0.642045209450523,
+    "Frag/Test": 1.0,
+    "Scaf/Test": 0.9475254191671277,
+    "FCD/TestSF": 0.532091120653007,
+    "SNN/TestSF": 0.585446526948611,
+    "Frag/TestSF": 1.0,
+    "Scaf/TestSF": 0.0,
+    "IntDiv": 0.856837255197686,
+    "IntDiv2": 0.8508291118790279,
+    "Filters": 1.0,
+    "logP": 0.008073190635187475,
+    "SA": 0.004956040622276655,
+    "QED": 0.00041973643669524115,
+    "weight": 0.12065682556197974,
+    "Novelty": 3.3333333333333335e-05
+  },
+  "test30k": {
+    "valid": 1.0,
+    "unique@1000": 1.0,
+    "unique@10000": 1.0,
+    "FCD/Test": 0.036464970545353026,
+    "SNN/Test": 1.0,
+    "Frag/Test": 1.0,
+    "Scaf/Test": 0.9593638684300758,
+    "FCD/TestSF": 0.4895518840374251,
+    "SNN/TestSF": 0.5867404653896888,
+    "Frag/TestSF": 1.0,
+    "Scaf/TestSF": 0.0,
+    "IntDiv": 0.8562496471229892,
+    "IntDiv2": 0.8502605659937388,
+    "Filters": 1.0,
+    "logP": 0.009101415927875023,
+    "SA": 0.0029369430205789158,
+    "QED": 0.0005522903465004805,
+    "weight": 0.10517587146654274,
+    "Novelty": 1.0
+  },
+  "robust_metric_comparison": {
+    "valid": {
+      "computed": 1.0,
+      "published": 1.0,
+      "abs_diff": 0.0
+    },
+    "unique@1000": {
+      "computed": 1.0,
+      "published": 1.0,
+      "abs_diff": 0.0
+    },
+    "unique@10000": {
+      "computed": 1.0,
+      "published": 1.0,
+      "abs_diff": 0.0
+    },
+    "SNN/Test": {
+      "computed": 0.642045209450523,
+      "published": 0.6419,
+      "abs_diff": 0.00014520945052298728
+    },
+    "SNN/TestSF": {
+      "computed": 0.585446526948611,
+      "published": 0.5859,
+      "abs_diff": 0.0004534730513889862
+    },
+    "Frag/Test": {
+      "computed": 1.0,
+      "published": 1.0,
+      "abs_diff": 0.0
+    },
+    "Frag/TestSF": {
+      "computed": 1.0,
+      "published": 0.9986,
+      "abs_diff": 0.0013999999999999568
+    },
+    "Scaf/Test": {
+      "computed": 0.9475254191671277,
+      "published": 0.9907,
+      "abs_diff": 0.04317458083287229
+    },
+    "IntDiv": {
+      "computed": 0.856837255197686,
+      "published": 0.8567,
+      "abs_diff": 0.000137255197686037
+    },
+    "IntDiv2": {
+      "computed": 0.8508291118790279,
+      "published": 0.8508,
+      "abs_diff": 2.9111879027876597e-05
+    },
+    "Filters": {
+      "computed": 1.0,
+      "published": 1.0,
+      "abs_diff": 0.0
+    }
+  },
+  "robust_metrics_within_tolerance": [
+    "Filters",
+    "Frag/Test",
+    "Frag/TestSF",
+    "IntDiv",
+    "IntDiv2",
+    "SNN/Test",
+    "SNN/TestSF",
+    "unique@1000",
+    "unique@10000",
+    "valid"
+  ],
+  "robust_metrics_outside_tolerance": [
+    "Scaf/Test"
+  ],
+  "notes": {
+    "FCD": "FCD depends on sample size, so a 30k sample is not expected to match a whole-split value.",
+    "Novelty": "A training sample cannot be novel against the training set, so the computed value is 0; the published Train row states 1.0. The test sample below is the clean check: it shares no molecule with the training split, and its Novelty must be 1.0.",
+    "Scaf/TestSF": "The published Train row reports 0.0; scaffold overlap with the scaffold split is the quantity this split was built to make zero."
+  }
+}

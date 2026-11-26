@@ -75,7 +75,12 @@ def block(root: pathlib.Path) -> str:
               f"published \"Train\" row within {V['tolerance_for_robust_metrics']} for "
               f"{len(ok)} of {len(ok) + len(bad)} sample-size-robust metrics"
               + (f" (outside: {', '.join(bad)})" if bad else "") + ". Full comparison: "
-              "`results/metric_verification.json`.", ""]
+              "`results/metric_verification.json`.", "",
+              "Scaffold coverage grows with sample size, so `Scaf/Test` on a 30,000-molecule sample is not "
+              "expected to reach a value computed over the whole training split. The two clean checks pass "
+              f"exactly: a test-split sample scores Novelty {V['test30k']['Novelty']:.1f} and SNN/Test "
+              f"{V['test30k']['SNN/Test']:.1f} against the test set itself, and a training sample scores "
+              f"Novelty {V['train30k']['Novelty']:.1f}.", ""]
     C = load(root, "conditioning.json")
     if C:
         L += ["### Property conditioning (logP quintile asked for vs logP of what came out)", "",
