@@ -59,11 +59,12 @@
       "n_valid": 30000,
       "exact_training_copies": 2101,
       "exact_training_copy_rate": 0.07003333333333334,
+      "exact_copies_checked_against": 1584663,
       "nn_probe_molecules": 2000,
-      "nn_reference_training_molecules": 20000,
-      "nn_similarity_median": 0.45161290322580644,
-      "nn_similarity_at_1.0": 0.001,
-      "nn_similarity_above_0.9": 0.001
+      "nn_reference_training_molecules": 200000,
+      "nn_similarity_median": 0.5384615384615384,
+      "nn_similarity_above_0.9": 0.0115,
+      "nn_similarity_p99": 0.9789361702127657
     }
   },
   "uncond_seed2_s2": {
@@ -92,11 +93,12 @@
       "n_valid": 30000,
       "exact_training_copies": 1979,
       "exact_training_copy_rate": 0.06596666666666667,
+      "exact_copies_checked_against": 1584663,
       "nn_probe_molecules": 2000,
-      "nn_reference_training_molecules": 20000,
-      "nn_similarity_median": 0.45098039215686275,
-      "nn_similarity_at_1.0": 0.0,
-      "nn_similarity_above_0.9": 0.0
+      "nn_reference_training_molecules": 200000,
+      "nn_similarity_median": 0.532258064516129,
+      "nn_similarity_above_0.9": 0.0075,
+      "nn_similarity_p99": 0.8696195652173913
     }
   },
   "unigram_s0": {
@@ -125,11 +127,12 @@
       "n_valid": 30000,
       "exact_training_copies": 0,
       "exact_training_copy_rate": 0.0,
+      "exact_copies_checked_against": 1584663,
       "nn_probe_molecules": 2000,
-      "nn_reference_training_molecules": 20000,
-      "nn_similarity_median": 0.15942028985507245,
-      "nn_similarity_at_1.0": 0.0,
-      "nn_similarity_above_0.9": 0.0
+      "nn_reference_training_molecules": 200000,
+      "nn_similarity_median": 0.17857142857142858,
+      "nn_similarity_above_0.9": 0.0,
+      "nn_similarity_p99": 0.3076923076923077
     }
   },
   "untrained_s0": {
@@ -158,11 +161,12 @@
       "n_valid": 27620,
       "exact_training_copies": 0,
       "exact_training_copy_rate": 0.0,
+      "exact_copies_checked_against": 1584663,
       "nn_probe_molecules": 2000,
-      "nn_reference_training_molecules": 20000,
-      "nn_similarity_median": 0.08888888888888889,
-      "nn_similarity_at_1.0": 0.0,
-      "nn_similarity_above_0.9": 0.0
+      "nn_reference_training_molecules": 200000,
+      "nn_similarity_median": 0.1,
+      "nn_similarity_above_0.9": 0.0,
+      "nn_similarity_p99": 0.19361290322580638
     }
   }
 }

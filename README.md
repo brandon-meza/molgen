@@ -63,19 +63,21 @@ A random guess would land in the requested quintile 20% of the time.
 
 ### Is it copying the training set?
 
-| Model | Exact training molecules in the sample | Nearest-neighbour similarity to training (median) | At 1.0 | Above 0.9 |
+| Model | Exact training molecules in the sample | Nearest-neighbour Tanimoto to training: median | 99th percentile | Above 0.9 |
 |---|---|---|---|---|
-| This model (seed 0) | 6.74% | 0.444 | 0.10% | 0.10% |
-| Unigram tokens (control) | 0.00% | 0.159 | 0.00% | 0.00% |
-| Untrained network (control) | 0.00% | 0.089 | 0.00% | 0.00% |
+| This model (seed 0) | 6.74% | 0.534 | 0.923 | 1.15% |
+| Unigram tokens (control) | 0.00% | 0.179 | 0.308 | 0.00% |
+| Untrained network (control) | 0.00% | 0.100 | 0.194 | 0.00% |
 
-Nearest neighbours are measured for 2,000 sampled molecules against 20,000 training molecules (Morgan fingerprints, radius 2).
+The exact-copy column is checked against all 1,584,663 training molecules. The similarity columns compare 2,000 sampled molecules with a random 200,000-molecule reference (Morgan fingerprints, radius 2), so they understate similarity to the full training set.
 
 <!-- END RESULTS -->
 
 ![Conditioning](figures/conditioning_logp.png)
 ![Model vs controls](figures/model_vs_controls.png)
 ![Examples](figures/generated_examples.png)
+
+A hand look at a random grid of generated molecules shows mostly ordinary drug-like scaffolds, with the occasional unusual medium-sized unsaturated ring — consistent with the lower Filters score above.
 
 ## What the results say
 Every statement refers to the generated tables above.
