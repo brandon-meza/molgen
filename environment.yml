@@ -168,6 +168,7 @@ dependencies:
   - zlib-ng=2.3.3
   - zstd=1.5.7
   - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu128  # the +cu128 torch build is not on PyPI
     - Jinja2==3.1.6
     - MarkupSafe==3.0.3
     - cuda-bindings==12.9.7
