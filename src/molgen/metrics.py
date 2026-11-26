@@ -26,7 +26,8 @@ def moses_metrics(smiles: list[str], workers: int = 8, device: str = "cuda") -> 
     return {k: float(v) for k, v in m.items()}
 
 
-def copy_analysis(smiles: list[str], train: list[str], n_probe: int = 2000, seed: int = 0) -> dict:
+def copy_analysis(smiles: list[str], train: list[str], n_probe: int = 2000, n_reference: int = 200_000,
+                  seed: int = 0) -> dict:
     """How much of the sample is copied: exact training molecules, and nearest-neighbour similarity."""
     from rdkit import Chem, DataStructs
     from rdkit.Chem import AllChem
@@ -36,7 +37,7 @@ def copy_analysis(smiles: list[str], train: list[str], n_probe: int = 2000, seed
     exact = sum(s in train_set for s in valid)
     gen = AllChem.GetMorganGenerator(radius=2, fpSize=2048)
     probe = list(rng.choice(valid, min(n_probe, len(valid)), replace=False))
-    tr_probe = list(rng.choice(train, 20_000, replace=False))
+    tr_probe = list(rng.choice(train, min(n_reference, len(train)), replace=False))
     fp_t = [gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in tr_probe]
     sims = []
     for s in probe:
@@ -45,9 +46,10 @@ def copy_analysis(smiles: list[str], train: list[str], n_probe: int = 2000, seed
     sims = np.array(sims)
     return {"n_valid": len(valid), "exact_training_copies": int(exact),
             "exact_training_copy_rate": exact / max(len(valid), 1),
+            "exact_copies_checked_against": len(train),
             "nn_probe_molecules": len(probe), "nn_reference_training_molecules": len(tr_probe),
-            "nn_similarity_median": float(np.median(sims)), "nn_similarity_at_1.0": float((sims >= 1.0).mean()),
-            "nn_similarity_above_0.9": float((sims > 0.9).mean())}
+            "nn_similarity_median": float(np.median(sims)), "nn_similarity_above_0.9": float((sims > 0.9).mean()),
+            "nn_similarity_p99": float(np.percentile(sims, 99))}
 
 
 def logp_check(root: pathlib.Path, names: list[str], edges: list[float]) -> dict:

@@ -1,0 +1,11 @@
+{
+  "name": "cond_seed0_bin4_s0",
+  "tag": "cond_seed0",
+  "n_requested": 5000,
+  "cond_bin": 4,
+  "sample_seed": 0,
+  "n_decoded_valid": 4999,
+  "n_empty_selfies": 1,
+  "n_unique_valid": 4997,
+  "sample_seconds": 12.9
+}

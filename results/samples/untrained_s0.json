@@ -1,0 +1,7 @@
+{
+  "control": "untrained network",
+  "seed": 0,
+  "name": "untrained_s0",
+  "n_decoded_valid": 27620,
+  "n_unique_valid": 7425
+}

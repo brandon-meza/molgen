@@ -1,0 +1,11 @@
+{
+  "name": "uncond_seed2_s2",
+  "tag": "uncond_seed2",
+  "n_requested": 30000,
+  "cond_bin": null,
+  "sample_seed": 2,
+  "n_decoded_valid": 30000,
+  "n_empty_selfies": 0,
+  "n_unique_valid": 29971,
+  "sample_seconds": 74.2
+}

@@ -97,16 +97,18 @@ def block(root: pathlib.Path) -> str:
               "A random guess would land in the requested quintile 20% of the time.", ""]
     if seeds and "copies" in M[seeds[0]]:
         L += ["### Is it copying the training set?", "",
-              "| Model | Exact training molecules in the sample | Nearest-neighbour similarity to training (median) | At 1.0 | Above 0.9 |",
+              "| Model | Exact training molecules in the sample | Nearest-neighbour Tanimoto to training: median | 99th percentile | Above 0.9 |",
               "|---|---|---|---|---|"]
         for k in seeds[:1] + [c for c in CONTROLS if c in M]:
             c = M[k]["copies"]
             label = "This model (seed 0)" if k.startswith("uncond") else CONTROLS[k]
             L.append(f"| {label} | {100 * c['exact_training_copy_rate']:.2f}% | {c['nn_similarity_median']:.3f} | "
-                     f"{100 * c['nn_similarity_at_1.0']:.2f}% | {100 * c['nn_similarity_above_0.9']:.2f}% |")
-        L += ["", f"Nearest neighbours are measured for {M[seeds[0]]['copies']['nn_probe_molecules']:,} sampled "
-                  f"molecules against {M[seeds[0]]['copies']['nn_reference_training_molecules']:,} training "
-                  "molecules (Morgan fingerprints, radius 2).", ""]
+                     f"{c['nn_similarity_p99']:.3f} | {100 * c['nn_similarity_above_0.9']:.2f}% |")
+        c0 = M[seeds[0]]["copies"]
+        L += ["", f"The exact-copy column is checked against all {c0['exact_copies_checked_against']:,} training "
+                  f"molecules. The similarity columns compare {c0['nn_probe_molecules']:,} sampled molecules with a "
+                  f"random {c0['nn_reference_training_molecules']:,}-molecule reference (Morgan fingerprints, "
+                  "radius 2), so they understate similarity to the full training set.", ""]
     return "\n".join(L) + "\n"
 
 
@@ -129,7 +131,7 @@ def figures(root: pathlib.Path) -> None:
         for e in C["bin_edges"]:
             ax.axhline(e, color="grey", ls=":", lw=0.8)
         ax.set(xlabel="logP quintile asked for", ylabel="logP of the generated molecule (RDKit)",
-               title="Conditioning moves the output distribution")
+               title="logP of generated molecules, by the quintile asked for")
         fig.tight_layout(); fig.savefig(fig_dir / "conditioning_logp.png", dpi=150); plt.close(fig)
     M = load(root, "metrics.json")
     if M:

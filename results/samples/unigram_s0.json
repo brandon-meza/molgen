@@ -1,0 +1,7 @@
+{
+  "control": "unigram",
+  "seed": 0,
+  "name": "unigram_s0",
+  "n_decoded_valid": 30000,
+  "n_unique_valid": 22943
+}
