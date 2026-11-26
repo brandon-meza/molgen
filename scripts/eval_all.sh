@@ -2,7 +2,7 @@
 # Sample and score every trained model, plus the controls. Run after scripts/train_all.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-python}
+PY=${PY:-python}   # the molgen environment must be active, or set PY=/path/to/python
 N=${N:-30000}
 $PY scripts/verify_metrics.py                                   # metric code vs published MOSES values
 for s in 0 1 2; do $PY -m molgen.cli sample --tag uncond_seed$s --n "$N" --seed "$s"; done
