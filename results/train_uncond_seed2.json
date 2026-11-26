@@ -1,0 +1,44 @@
+{
+  "tag": "uncond_seed2",
+  "seed": 2,
+  "conditional": false,
+  "epochs": 2,
+  "batch_size": 512,
+  "lr": 0.0003,
+  "n_parameters": 6347520,
+  "config": {
+    "vocab_size": 28,
+    "max_len": 56,
+    "d_model": 256,
+    "n_layer": 8,
+    "n_head": 8,
+    "d_ff": 1024,
+    "dropout": 0.1,
+    "n_cond": 0
+  },
+  "val_loss_per_epoch": [
+    {
+      "epoch": 0,
+      "val_loss": 0.610113505394228,
+      "step": 3064
+    },
+    {
+      "epoch": 1,
+      "val_loss": 0.5759659505659535,
+      "step": 6128
+    }
+  ],
+  "final_val_loss": 0.5759659505659535,
+  "train_molecules": 1568816,
+  "val_molecules": 15846,
+  "train_seconds": 522.1,
+  "cache_meta": {
+    "n_smiles": 1584663,
+    "n_encoded": 1584663,
+    "n_dropped_by_length_or_token": 1,
+    "vocab_size": 28,
+    "max_len": 56,
+    "encode_seconds": 95.9
+  },
+  "logp_bin_edges": null
+}

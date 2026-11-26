@@ -47,6 +47,7 @@ def block(root: pathlib.Path) -> str:
     seeds = sorted(k for k in M if k.startswith("uncond_seed"))
     L = []
     if seeds:
+        seeds = [k for k in seeds if "error" not in M[k]["moses"]]
         vals = {c: np.array([M[k]["moses"][c] for k in seeds]) for c in COLS}
         L += [f"### MOSES benchmark, 30,000 generated molecules per seed ({len(seeds)} seeds, mean ± sd)", "",
               "| Model | " + " | ".join(HEAD) + " |", "|---|" + "---|" * len(HEAD)]
@@ -54,7 +55,7 @@ def block(root: pathlib.Path) -> str:
             f"{vals[c].mean():.4f} ± {vals[c].std(ddof=1):.4f}" if len(seeds) > 1 else f"{vals[c].mean():.4f}"
             for c in COLS) + " |")
         for k, label in CONTROLS.items():
-            if k in M:
+            if k in M and "error" not in M[k]["moses"]:
                 L.append(f"| {label} | " + " | ".join(_fmt(M[k]["moses"].get(c)) for c in COLS) + " |")
         for name, row in PUBLISHED.items():
             L.append(f"| {name} | " + " | ".join(row.get(c, "—") for c in COLS) + " |")

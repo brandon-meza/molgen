@@ -73,7 +73,12 @@ def run_metrics(root: pathlib.Path, names: list[str], workers: int = 8) -> dict:
     for name in names:
         smiles = read_sample(root, name)
         print(f"metrics for {name} ({len(smiles)} generations) ...", flush=True)
-        out[name] = {"moses": moses_metrics(smiles, workers), "copies": copy_analysis(smiles, train)}
+        try:
+            moses = moses_metrics(smiles, workers)
+        except Exception as e:   # a control can be degenerate; record that instead of losing the whole run
+            moses = {"error": repr(e)}
+            print("  metrics failed:", e, flush=True)
+        out[name] = {"moses": moses, "copies": copy_analysis(smiles, train)}
         path.write_text(json.dumps(out, indent=2) + "\n")
         print(json.dumps(out[name], indent=2), flush=True)
     return out
