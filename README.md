@@ -117,6 +117,7 @@ Every statement refers to the generated tables above.
 ## Reproduce
 ```bash
 micromamba create -n molgen -f environment.yml && micromamba activate molgen
+pip install --no-deps molsets==0.3.1   # the benchmark package, installed without its dependencies
 pip install --no-deps -e .
 molgen audit                 # results/audit.json
 pytest -q                    # data, tokeniser, model and metric-code tests (CPU, fast)
@@ -139,4 +140,8 @@ bash scripts/eval_all.sh     # verification, sampling, MOSES metrics, conditioni
 - `molsets` 0.3.1 needs two one-line compatibility shims on the current stack (`src/molgen/compat.py`); they are
   applied in-process, never by editing the installed package, and their effect is checked by
   `scripts/verify_metrics.py`.
+- `molsets` 0.3.1 also pins `pomegranate==0.12.0`, which no longer compiles, so installing it with its
+  dependencies fails. It is installed with `--no-deps` (every other requirement it names is pinned in
+  `environment.yml`); `pomegranate` is imported only by `moses/baselines/hmm.py`, which this repository never
+  uses. The metric code is exercised by `pytest -q` and by `scripts/verify_metrics.py` against published values.
 - Code here: MIT (see `LICENSE`).

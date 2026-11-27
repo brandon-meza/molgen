@@ -177,7 +177,11 @@ dependencies:
     - fcd-torch==1.0.7
     - filelock==4.2.4
     - fsspec==2026.9.0
-    - molsets==0.3.1
+    # molsets==0.3.1 is NOT listed here: it pins pomegranate==0.12.0, which no longer compiles
+    # (Cython rejects its .pyx files), and pip would abort the whole environment. pomegranate is
+    # imported only by moses/baselines/hmm.py, which this repository never uses, so molsets is
+    # installed separately with --no-deps; all of its other requirements are pinned in this file.
+    # See the install step in README.md.
     - mpmath==1.3.0
     - networkx==3.6.1
     - nvidia-cublas-cu12==12.8.4.1
