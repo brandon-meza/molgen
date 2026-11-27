@@ -116,3 +116,11 @@ def test_moses_metric_code_runs_after_the_shims():
     assert m["unique@1000"] == pytest.approx(1.0, abs=1e-9)
     assert m["Filters"] > 0.9
     assert np.isclose(m["Novelty"], 1.0)                # the test split shares nothing with train
+
+
+def test_vocab_save_creates_its_directory(tmp_path):
+    """`runs/` is not in git, so the first command in the README writes into a directory that does not exist."""
+    v = D.Vocab([D.PAD, D.BOS, D.EOS, "[C]"])
+    p = tmp_path / "runs" / "vocab.txt"
+    v.save(p)
+    assert D.Vocab.load(p).tokens == v.tokens

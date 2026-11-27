@@ -94,6 +94,7 @@ class Vocab:
         return "".join(out)
 
     def save(self, path: pathlib.Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)   # runs/ is not in git: a fresh clone has no such directory
         path.write_text("\n".join(self.tokens) + "\n")
 
     @classmethod
