@@ -124,6 +124,10 @@ pytest -q                    # data, tokeniser, model and metric-code tests (CPU
 bash scripts/train_all.sh    # 3 unconditional seeds + 1 conditional model, one GPU job at a time
 bash scripts/eval_all.sh     # verification, sampling, MOSES metrics, conditioning, report
 ```
+These exact commands were run again from a fresh clone in a newly created environment, and every metric in
+the table above came back inside the seed spread reported there (`results/clean_rerun.json`). Training is
+not bit-identical across environments, so the test is the spread, not byte equality; the largest shift
+relative to its tolerance was `Scaf/Test`.
 
 ## Honest limits
 - One architecture at one size, trained for a fixed short budget. This is not a search for the best model, and
