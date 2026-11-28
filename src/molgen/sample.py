@@ -25,8 +25,12 @@ def sample_to_file(root: pathlib.Path, tag: str, n: int = 30_000, cond_bin: int 
     model, cfg, meta = load_model(root, tag, device)
     vocab = D.Vocab.load(root / "runs" / "vocab.txt")
     st = vocab.stoi
+    if len(vocab) != cfg.vocab_size:
+        raise ValueError(f"runs/vocab.txt has {len(vocab)} tokens but {tag} was trained with {cfg.vocab_size}")
     if (cond_bin is None) != (cfg.n_cond == 0):
         raise ValueError(f"model {tag} has n_cond={cfg.n_cond}; cond_bin={cond_bin}")
+    if cond_bin is not None and not 0 <= cond_bin < cfg.n_cond:
+        raise ValueError(f"cond_bin must be in 0..{cfg.n_cond - 1}, got {cond_bin}")
     gen = torch.Generator(device=device).manual_seed(seed)
     t0 = time.time()
     ids = model.sample(n, device, st[D.BOS], st[D.EOS], temperature=1.0,

@@ -30,7 +30,7 @@ def main(argv=None) -> None:
     if a.cmd == "audit":
         import json
         from .audit import run_audit
-        print(json.dumps(run_audit(a.root / "results", a.root / "runs" / "vocab.txt"), indent=2))
+        print(json.dumps(run_audit(a.root / "results", a.root / "runs" / "audit_vocab.txt"), indent=2))
     elif a.cmd == "train":
         from .train import train
         train(a.root, seed=a.seed, conditional=a.conditional, epochs=a.epochs, quick=a.quick)

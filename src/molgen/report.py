@@ -42,14 +42,20 @@ def _fmt(v, n=4):
     return "—" if v is None else f"{v:.{n}f}"
 
 
+def scored_seeds(M: dict) -> list[str]:
+    """Unconditional seeds whose MOSES metrics were computed (a failed run records {"error": ...})."""
+    return sorted(k for k in M if k.startswith("uncond_seed") and "error" not in M[k]["moses"])
+
+
 def block(root: pathlib.Path) -> str:
     M = load(root, "metrics.json") or {}
-    seeds = sorted(k for k in M if k.startswith("uncond_seed"))
+    seeds = scored_seeds(M)
     L = []
     if seeds:
-        seeds = [k for k in seeds if "error" not in M[k]["moses"]]
         vals = {c: np.array([M[k]["moses"][c] for k in seeds]) for c in COLS}
-        L += [f"### MOSES benchmark, 30,000 generated molecules per seed ({len(seeds)} seeds, mean ± sd)", "",
+        n_per_seed = sorted({(load(root, f"samples/{k}.json") or {}).get("n_requested") for k in seeds})
+        n_txt = f"{n_per_seed[0]:,}" if len(n_per_seed) == 1 and n_per_seed[0] else "?"
+        L += [f"### MOSES benchmark, {n_txt} generated molecules per seed ({len(seeds)} seeds, mean ± sd)", "",
               "| Model | " + " | ".join(HEAD) + " |", "|---|" + "---|" * len(HEAD)]
         L.append("| **This model (SELFIES transformer)** | " + " | ".join(
             f"{vals[c].mean():.4f} ± {vals[c].std(ddof=1):.4f}" if len(seeds) > 1 else f"{vals[c].mean():.4f}"
@@ -76,7 +82,7 @@ def block(root: pathlib.Path) -> str:
               f"{len(ok)} of {len(ok) + len(bad)} sample-size-robust metrics"
               + (f" (outside: {', '.join(bad)})" if bad else "") + ". Full comparison: "
               "`results/metric_verification.json`.", "",
-              "Scaffold coverage grows with sample size, so `Scaf/Test` on a 30,000-molecule sample is not "
+              f"Scaffold coverage grows with sample size, so `Scaf/Test` on a {V['n']:,}-molecule sample is not "
               "expected to reach a value computed over the whole training split. The two clean checks pass "
               f"exactly: a test-split sample scores Novelty {V['test30k']['Novelty']:.1f} and SNN/Test "
               f"{V['test30k']['SNN/Test']:.1f} against the test set itself, and a training sample scores "
@@ -94,7 +100,8 @@ def block(root: pathlib.Path) -> str:
             L.append(f"| {label} | {b['n_valid']:,} | {b['n_unique']:,} | {b['logp_median']:.2f} | "
                      f"{b['logp_p10']:.2f} to {b['logp_p90']:.2f} | {share} |")
         L += ["", "logP of every generated molecule is recomputed with RDKit; the model never sees this number.",
-              "A random guess would land in the requested quintile 20% of the time.", ""]
+              f"A random guess would land in the requested quintile {100 / (len(C['bin_edges']) + 1):.0f}% of the time.",
+              ""]
     if seeds and "copies" in M[seeds[0]]:
         L += ["### Is it copying the training set?", "",
               "| Model | Exact training molecules in the sample | Nearest-neighbour Tanimoto to training: median | 99th percentile | Above 0.9 |",
@@ -135,8 +142,8 @@ def figures(root: pathlib.Path) -> None:
         fig.tight_layout(); fig.savefig(fig_dir / "conditioning_logp.png", dpi=150); plt.close(fig)
     M = load(root, "metrics.json")
     if M:
-        seeds = sorted(k for k in M if k.startswith("uncond_seed"))
-        names = seeds[:1] + [c for c in CONTROLS if c in M]
+        seeds = scored_seeds(M)
+        names = seeds[:1] + [c for c in CONTROLS if c in M and "error" not in M[c]["moses"]]
         if names:
             fig, ax = plt.subplots(figsize=(6.5, 3.5))
             show = ["valid", "unique@10000", "Frag/Test", "Scaf/Test", "Filters", "Novelty"]
@@ -160,6 +167,15 @@ def sample_grid(root: pathlib.Path, name: str = "uncond_seed0_s0", n: int = 12, 
                                legends=[f"{i + 1}" for i in range(n)], returnPNG=False)
     (root / "figures").mkdir(exist_ok=True)
     img.save(root / "figures" / "generated_examples.png")
+    # The protocol also asks for molecules the MOSES filters reject, so the reader sees what "fails" looks like.
+    from . import compat
+    compat.install()
+    from moses.metrics.utils import mol_passes_filters
+    flagged = [s for s in smi if not mol_passes_filters(Chem.MolFromSmiles(s))]
+    pick = [flagged[i] for i in rng.choice(len(flagged), min(8, len(flagged)), replace=False)]
+    img = Draw.MolsToGridImage([Chem.MolFromSmiles(s) for s in pick], molsPerRow=4, subImgSize=(260, 200),
+                               legends=[f"flagged {i + 1}" for i in range(len(pick))], returnPNG=False)
+    img.save(root / "figures" / "generated_flagged.png")
 
 
 def make_report(root: pathlib.Path) -> None:

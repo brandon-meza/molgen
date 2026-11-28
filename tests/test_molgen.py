@@ -47,8 +47,21 @@ def test_vocab_rejects_unknown_token_and_overlong(train_sample):
 def test_encode_all_counts_dropped(train_sample):
     sel = [D.to_selfies(s) for s in train_sample[:200]]
     v = D.Vocab.from_selfies(sel)
-    ids, dropped = D.encode_all(sel + ["[Xe]"], v, 64)
-    assert dropped == 1 and ids.shape == (200, 64)
+    ids, keep = D.encode_all(sel + ["[Xe]"], v, 64)
+    assert (~keep).sum() == 1 and ids.shape == (200, 64)
+
+
+def test_encode_all_mask_keeps_labels_aligned(train_sample):
+    """A molecule dropped from the middle must not shift the labels of the ones after it."""
+    sel = [D.to_selfies(s) for s in train_sample[:20]]
+    v = D.Vocab.from_selfies(sel)
+    strings = sel[:5] + ["[Xe]"] + sel[5:]
+    labels = np.arange(len(strings))
+    ids, keep = D.encode_all(strings, v, 64)
+    kept_labels = labels[keep]
+    assert len(kept_labels) == len(ids) and 5 not in kept_labels
+    for row, lab in zip(ids, kept_labels):
+        assert v.decode(row) == strings[lab]
 
 
 def test_model_is_causal():

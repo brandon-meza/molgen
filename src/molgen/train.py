@@ -41,8 +41,10 @@ def build_cache(cache: pathlib.Path, vocab_path: pathlib.Path, workers: int = 10
     keep = [(s, e, lp) for s, e, lp in zip(smiles, sel, logp) if e is not None and lp is not None]
     vocab = D.Vocab.from_selfies([e for _, e, _ in keep])
     vocab.save(vocab_path)
-    ids, dropped = D.encode_all([e for _, e, _ in keep], vocab, MAX_LEN)
-    lp = np.array([x for _, _, x in keep], dtype=np.float32)[: len(ids)]
+    ids, fits = D.encode_all([e for _, e, _ in keep], vocab, MAX_LEN)
+    dropped = int((~fits).sum())
+    lp = np.array([x for _, _, x in keep], dtype=np.float32)[fits]   # same rows as ids
+    assert len(lp) == len(ids)
     tok_counts = Counter(t for _, e, _ in keep for t in sf.split_selfies(e))
     len_counts = Counter(len(list(sf.split_selfies(e))) for _, e, _ in keep)
     np.savez_compressed(cache, ids=ids, logp=lp,
@@ -65,7 +67,7 @@ def train(root: pathlib.Path, seed: int = 0, conditional: bool = False, epochs: 
     runs.mkdir(exist_ok=True)
     cache, vocab_path = runs / "train_cache.npz", runs / "vocab.txt"
     meta_path = runs / "cache_meta.json"
-    if not cache.exists():
+    if not (cache.exists() and vocab_path.exists() and meta_path.exists()):   # the three files belong together
         meta_path.write_text(json.dumps(build_cache(cache, vocab_path), indent=2) + "\n")
     meta = json.loads(meta_path.read_text())
     z = np.load(cache, allow_pickle=True)

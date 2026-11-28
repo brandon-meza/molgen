@@ -51,11 +51,11 @@ Edges of the training quintiles: 1.69, 2.32, 2.78, 3.23.
 
 | Asked for | Valid molecules | Unique | Median logP of output | 10th-90th percentile | Share inside the requested bin |
 |---|---|---|---|---|---|
-| quintile 1 | 4,999 | 4,999 | 2.03 | 0.61 to 3.24 | 37.4% |
-| quintile 2 | 4,999 | 4,999 | 2.31 | 0.93 to 3.46 | 21.9% |
-| quintile 3 | 4,999 | 4,999 | 2.45 | 1.13 to 3.57 | 19.8% |
-| quintile 4 | 5,000 | 4,999 | 2.58 | 1.30 to 3.67 | 18.4% |
-| quintile 5 | 4,999 | 4,997 | 2.75 | 1.49 to 3.85 | 28.3% |
+| quintile 1 | 5,000 | 4,999 | 1.21 | 0.30 to 1.98 | 78.5% |
+| quintile 2 | 5,000 | 4,997 | 2.03 | 1.33 to 2.65 | 46.1% |
+| quintile 3 | 5,000 | 4,997 | 2.51 | 1.83 to 3.08 | 37.1% |
+| quintile 4 | 4,999 | 4,998 | 2.91 | 2.25 to 3.48 | 37.4% |
+| quintile 5 | 5,000 | 4,998 | 3.40 | 2.71 to 3.98 | 62.9% |
 | unconditional model | 30,000 | 29,974 | 2.43 | 1.02 to 3.61 | — |
 
 logP of every generated molecule is recomputed with RDKit; the model never sees this number.
@@ -76,6 +76,7 @@ The exact-copy column is checked against all 1,584,663 training molecules. The s
 ![Conditioning](figures/conditioning_logp.png)
 ![Model vs controls](figures/model_vs_controls.png)
 ![Examples](figures/generated_examples.png)
+![Molecules the MOSES filters reject](figures/generated_flagged.png)
 
 A hand look at a random grid of generated molecules shows mostly ordinary drug-like scaffolds, with the occasional unusual medium-sized unsaturated ring — consistent with the lower Filters score above.
 
@@ -93,11 +94,12 @@ Every statement refers to the generated tables above.
 4. **Novelty is high, but novelty is cheap.** A model can be novel by being wrong, so the novelty figure should be
    read together with FCD, not instead of it. The copy table gives the other half: a few per cent of generated
    molecules are exact training molecules, and similarity to the training set is otherwise low.
-5. **Property conditioning works in direction only.** The median logP of the output rises monotonically across the
-   five requested quintiles, but the distributions overlap heavily and only the extreme quintiles land inside the
-   requested range more often than a random guess. One control token, a short training budget, and a property
-   that is only loosely determined by the token are all plausible causes; as it stands this is not usable control,
-   and it is reported as a weak result rather than a success.
+5. **Property conditioning works, but it is coarse.** The median logP of the output rises across the five
+   requested quintiles, and every quintile lands inside the range it was asked for more often than the 20% a
+   random guess would give, the middle ones least. The distributions still overlap: asking for a quintile shifts
+   the output, it does not confine it. One control token and a short training budget are the obvious limits.
+   An earlier version of this table was produced with the logP labels misaligned against their molecules
+   (see the change log in `docs/PROTOCOL.md`), so the conditional model was trained mostly on wrong labels.
 6. **The controls fail as they must.** Unigram tokens and an untrained network produce enormous FCD and near-zero
    fragment and scaffold similarity through the same pipeline, so a good score here is not an artefact of the
    measurement code.

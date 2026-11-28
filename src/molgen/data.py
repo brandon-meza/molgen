@@ -102,8 +102,12 @@ class Vocab:
         return cls(path.read_text().split("\n")[:-1])
 
 
-def encode_all(strings: list[str], vocab: Vocab, max_len: int) -> tuple[np.ndarray, int]:
-    """Encode every SELFIES string; returns the id matrix and how many strings were dropped."""
+def encode_all(strings: list[str], vocab: Vocab, max_len: int) -> tuple[np.ndarray, np.ndarray]:
+    """Encode every SELFIES string; returns the id matrix and a boolean mask of the strings that were kept.
+
+    Strings that do not fit (or hold an unknown token) are dropped from anywhere in the list, so any array
+    aligned with `strings` (labels, properties) must be filtered with the same mask, never cut at the end.
+    """
     rows = [vocab.encode(s, max_len) for s in strings]
-    kept = [r for r in rows if r is not None]
-    return np.asarray(kept, dtype=np.int16), len(rows) - len(kept)
+    keep = np.array([r is not None for r in rows], dtype=bool)
+    return np.asarray([r for r in rows if r is not None], dtype=np.int16), keep

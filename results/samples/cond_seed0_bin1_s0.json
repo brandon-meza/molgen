@@ -4,8 +4,8 @@
   "n_requested": 5000,
   "cond_bin": 1,
   "sample_seed": 0,
-  "n_decoded_valid": 4999,
-  "n_empty_selfies": 1,
-  "n_unique_valid": 4999,
+  "n_decoded_valid": 5000,
+  "n_empty_selfies": 0,
+  "n_unique_valid": 4997,
   "sample_seconds": 13.1
 }

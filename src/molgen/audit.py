@@ -37,8 +37,9 @@ def run_audit(results_dir: pathlib.Path, vocab_path: pathlib.Path, sample: int =
     smi_len = np.array([len(s) for s in smi])
     out["smiles_chars"] = {"median": float(np.median(smi_len)), "max": int(smi_len.max())}
 
-    # Vocabulary from the sample (the full training set is encoded with it at training time; unknown tokens
-    # would drop molecules, so the training script reports how many were dropped).
+    # Vocabulary of the sample, saved apart from runs/vocab.txt: training builds its own vocabulary from the
+    # full split, and the models must be decoded with that one. Unknown tokens would drop molecules at training
+    # time, so the training script reports how many were dropped.
     v = D.Vocab.from_selfies([e for _, e in ok])
     v.save(vocab_path)
     out["vocab_size"] = len(v)

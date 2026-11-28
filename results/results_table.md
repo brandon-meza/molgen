@@ -27,11 +27,11 @@ Edges of the training quintiles: 1.69, 2.32, 2.78, 3.23.
 
 | Asked for | Valid molecules | Unique | Median logP of output | 10th-90th percentile | Share inside the requested bin |
 |---|---|---|---|---|---|
-| quintile 1 | 4,999 | 4,999 | 2.03 | 0.61 to 3.24 | 37.4% |
-| quintile 2 | 4,999 | 4,999 | 2.31 | 0.93 to 3.46 | 21.9% |
-| quintile 3 | 4,999 | 4,999 | 2.45 | 1.13 to 3.57 | 19.8% |
-| quintile 4 | 5,000 | 4,999 | 2.58 | 1.30 to 3.67 | 18.4% |
-| quintile 5 | 4,999 | 4,997 | 2.75 | 1.49 to 3.85 | 28.3% |
+| quintile 1 | 5,000 | 4,999 | 1.21 | 0.30 to 1.98 | 78.5% |
+| quintile 2 | 5,000 | 4,997 | 2.03 | 1.33 to 2.65 | 46.1% |
+| quintile 3 | 5,000 | 4,997 | 2.51 | 1.83 to 3.08 | 37.1% |
+| quintile 4 | 4,999 | 4,998 | 2.91 | 2.25 to 3.48 | 37.4% |
+| quintile 5 | 5,000 | 4,998 | 3.40 | 2.71 to 3.98 | 62.9% |
 | unconditional model | 30,000 | 29,974 | 2.43 | 1.02 to 3.61 | — |
 
 logP of every generated molecule is recomputed with RDKit; the model never sees this number.

@@ -19,26 +19,26 @@
   "val_loss_per_epoch": [
     {
       "epoch": 0,
-      "val_loss": 0.6120292621274148,
+      "val_loss": 0.5958252645307972,
       "step": 3064
     },
     {
       "epoch": 1,
-      "val_loss": 0.5766340436473969,
+      "val_loss": 0.5581601915820953,
       "step": 6128
     }
   ],
-  "final_val_loss": 0.5766340436473969,
+  "final_val_loss": 0.5581601915820953,
   "train_molecules": 1568816,
   "val_molecules": 15846,
-  "train_seconds": 541.2,
+  "train_seconds": 525.9,
   "cache_meta": {
     "n_smiles": 1584663,
     "n_encoded": 1584663,
     "n_dropped_by_length_or_token": 1,
     "vocab_size": 28,
     "max_len": 56,
-    "encode_seconds": 95.9
+    "encode_seconds": 94.6
   },
   "logp_bin_edges": [
     1.6921239614486696,

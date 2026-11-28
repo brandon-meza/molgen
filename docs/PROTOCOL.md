@@ -66,4 +66,14 @@ A clean rerun from the README commands reproduces `results/metrics.json` within 
 every number in the README comes from a file in `results/`.
 
 ## Change log
-- (none yet)
+- 2026-11-28, after publication, in a code review: the logP labels of the training cache were misaligned
+  against their molecules. One molecule of 1,584,663 was dropped as too long, and the label array was cut at
+  the tail instead of filtered with the same mask, so every row after the dropped one carried the previous
+  molecule's logP (94.6% of rows; correlation 0.37 between stored and true logP on those rows). Only the
+  conditional model is affected: the unconditional models never read the labels, and the molecule rows and
+  the vocabulary are unchanged (checked by rebuilding the cache and comparing). Fix: `encode_all` returns the
+  keep mask and the labels are filtered with it (`tests/test_molgen.py` covers the alignment). The conditional
+  model was retrained and re-evaluated; `results/conditioning.json` and the README conditioning section are
+  the new run, and the README states that the earlier table came from the mislabelled run.
+- 2026-11-28, same review: the filter-flagged grid promised above was not produced. `figures/generated_flagged.png`
+  now shows molecules the MOSES filters reject, next to the random grid.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# All P6 training runs, one GPU job at a time: 3 seeds unconditional + 1 conditional.
+# All training runs, one GPU job at a time: 3 seeds unconditional + 1 conditional.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-python}   # the molgen environment must be active, or set PY=/path/to/python

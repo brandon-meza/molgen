@@ -7,8 +7,9 @@ process only** instead of editing the installed package. Import this module befo
 2. `moses.metrics.utils` does `DataFrame.append`, removed in pandas 2.0 (it is used once, to concatenate the
    MCF and PAINS filter tables).
 
-`tests/test_metrics.py` checks that the metric code still reproduces the numbers published for MOSES, so the
-shims are verified by their output, not assumed to be harmless.
+`scripts/verify_metrics.py` checks that the metric code still reproduces the numbers published for MOSES
+(`results/metric_verification.json`), so the shims are verified by their output, not assumed to be harmless.
+`tests/test_molgen.py` runs the patched metrics on a small sample as a smoke test.
 """
 from __future__ import annotations
 
