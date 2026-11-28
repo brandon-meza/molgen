@@ -112,7 +112,7 @@ Every statement refers to the generated tables above.
 - **Conditional model:** the same architecture trained from scratch with one control token giving the logP
   quintile (edges from the training split only).
 - Full rules, fixed before training: [`docs/PROTOCOL.md`](docs/PROTOCOL.md) (committed before the model code;
-  see `git log`).
+  the full pre-release history is on the `history` branch: `git log --reverse origin/history -- docs/PROTOCOL.md`).
 
 ## Reproduce
 ```bash
