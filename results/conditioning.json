@@ -1,0 +1,64 @@
+{
+  "bin_edges": [
+    1.6921239614486696,
+    2.3165199756622314,
+    2.781100034713745,
+    3.2335000038146973
+  ],
+  "bins": {
+    "0": {
+      "name": "cond_seed0_bin0_s0",
+      "n_valid": 4999,
+      "n_unique": 4999,
+      "logp_median": 2.0324,
+      "logp_p10": 0.6057720000000001,
+      "logp_p90": 3.235540000000002,
+      "share_in_requested_bin": 0.3742748549709942
+    },
+    "1": {
+      "name": "cond_seed0_bin1_s0",
+      "n_valid": 4999,
+      "n_unique": 4999,
+      "logp_median": 2.3148,
+      "logp_p10": 0.9284399999999994,
+      "logp_p90": 3.4563160000000015,
+      "share_in_requested_bin": 0.21864372874574914
+    },
+    "2": {
+      "name": "cond_seed0_bin2_s0",
+      "n_valid": 4999,
+      "n_unique": 4999,
+      "logp_median": 2.4541000000000004,
+      "logp_p10": 1.132008,
+      "logp_p90": 3.5680040000000015,
+      "share_in_requested_bin": 0.1978395679135827
+    },
+    "3": {
+      "name": "cond_seed0_bin3_s0",
+      "n_valid": 5000,
+      "n_unique": 4999,
+      "logp_median": 2.5815200000000007,
+      "logp_p10": 1.2959199999999993,
+      "logp_p90": 3.674240000000002,
+      "share_in_requested_bin": 0.184
+    },
+    "4": {
+      "name": "cond_seed0_bin4_s0",
+      "n_valid": 4999,
+      "n_unique": 4997,
+      "logp_median": 2.7506000000000017,
+      "logp_p10": 1.4894159999999999,
+      "logp_p90": 3.854440000000002,
+      "share_in_requested_bin": 0.28325665133026606
+    },
+    "unconditional": {
+      "name": "uncond_seed0_s0",
+      "n_valid": 30000,
+      "n_unique": 29974,
+      "logp_median": 2.4334000000000007,
+      "logp_p10": 1.0217000000000003,
+      "logp_p90": 3.6106000000000025,
+      "share_in_requested_bin": NaN
+    }
+  }
+}

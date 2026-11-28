@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molgen"
+version = "0.1.0"
+description = "A small SELFIES transformer for molecule generation, measured with the MOSES benchmark"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["torch", "numpy", "pandas", "rdkit", "selfies", "matplotlib", "tqdm"]
+
+[project.scripts]
+molgen = "molgen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

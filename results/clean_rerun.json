@@ -1,0 +1,91 @@
+{
+  "checked_at": "2026-11-27T10:31:26+09:00",
+  "commit_checked": "6c24c76",
+  "procedure": [
+    "git clone of this repository into an empty directory",
+    "micromamba environment created from environment.yml, nothing else on the path",
+    "pip install --no-deps molsets==0.3.1; pip install --no-deps -e .   (the README steps)",
+    "molgen audit; pytest -q; bash scripts/train_all.sh; bash scripts/eval_all.sh"
+  ],
+  "tests": "12 passed",
+  "what_is_compared": "the mean over three training seeds of every MOSES metric in the README table, new run against the committed results/metrics.json",
+  "why_not_byte_equality": "training is not bit-identical across environments (cuDNN kernel choice and reduction order differ), so the test is whether the rerun lands inside the seed spread that the README already reports",
+  "tolerance_rule": "max(3 * sd over the committed seeds, 2% of the committed mean, 1e-4)",
+  "rows": [
+    {
+      "metric": "valid",
+      "rerun_mean": 1.0,
+      "committed_mean": 1.0,
+      "committed_sd": 0.0,
+      "tolerance": 0.02,
+      "within_spread": true
+    },
+    {
+      "metric": "unique@10000",
+      "rerun_mean": 0.9996,
+      "committed_mean": 0.9996333333333334,
+      "committed_sd": 9.428090415819596e-05,
+      "tolerance": 0.01999266666666667,
+      "within_spread": true
+    },
+    {
+      "metric": "FCD/Test",
+      "rerun_mean": 0.8535998241952095,
+      "committed_mean": 0.8410198755669711,
+      "committed_sd": 0.026222994364640036,
+      "tolerance": 0.0786689830939201,
+      "within_spread": true
+    },
+    {
+      "metric": "SNN/Test",
+      "rerun_mean": 0.5372361988555227,
+      "committed_mean": 0.5375567213292751,
+      "committed_sd": 0.0007402632749348688,
+      "tolerance": 0.010751134426585502,
+      "within_spread": true
+    },
+    {
+      "metric": "Frag/Test",
+      "rerun_mean": 1.0,
+      "committed_mean": 1.0,
+      "committed_sd": 0.0,
+      "tolerance": 0.02,
+      "within_spread": true
+    },
+    {
+      "metric": "Scaf/Test",
+      "rerun_mean": 0.9018763765651007,
+      "committed_mean": 0.898649175950259,
+      "committed_sd": 0.001984598093291256,
+      "tolerance": 0.01797298351900518,
+      "within_spread": true
+    },
+    {
+      "metric": "IntDiv",
+      "rerun_mean": 0.861017213955331,
+      "committed_mean": 0.8610551988722022,
+      "committed_sd": 7.22045609381284e-05,
+      "tolerance": 0.017221103977444044,
+      "within_spread": true
+    },
+    {
+      "metric": "Filters",
+      "rerun_mean": 0.9171111111111111,
+      "committed_mean": 0.9172555555555556,
+      "committed_sd": 0.0007646511348482397,
+      "tolerance": 0.018345111111111114,
+      "within_spread": true
+    },
+    {
+      "metric": "Novelty",
+      "rerun_mean": 0.9330470290148538,
+      "committed_mean": 0.9324679651591339,
+      "committed_sd": 0.0016625455895622552,
+      "tolerance": 0.018649359303182678,
+      "within_spread": true
+    }
+  ],
+  "all_within_spread": true,
+  "largest_shift": "Scaf/Test",
+  "note": "Two defects in this reproduce path were found by earlier attempts at this same rerun and fixed before this run: environment.yml pulled a pinned dependency that no longer compiles, and the audit command wrote into a directory that a fresh clone does not have."
+}

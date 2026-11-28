@@ -1,0 +1,33 @@
+{
+  "n": {
+    "train": 1584663,
+    "test": 176074,
+    "test_scaffolds": 176225
+  },
+  "unique_smiles": {
+    "train": 1584663,
+    "test": 176074,
+    "test_scaffolds": 176225
+  },
+  "overlap_train_test": 0,
+  "overlap_train_scaffolds": 0,
+  "overlap_test_scaffolds": 0,
+  "selfies_sample_size": 50000,
+  "seed": 0,
+  "selfies_encode_failed": 0,
+  "selfies_roundtrip_same_molecule": 50000,
+  "selfies_roundtrip_rate": 1.0,
+  "selfies_tokens": {
+    "min": 13,
+    "median": 35.0,
+    "mean": 34.52538,
+    "p99": 44.0,
+    "max": 49
+  },
+  "smiles_chars": {
+    "median": 36.0,
+    "max": 53
+  },
+  "vocab_size": 28,
+  "vocab_path": "runs/vocab.txt"
+}
